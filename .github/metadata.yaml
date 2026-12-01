@@ -1,0 +1,8 @@
+description: "Lazy infinite-sequence generators (Repeat, Iterate, Unfold, Cycle) and transformers (Map, Zip, Scan) built on a head/tail coalgebra for Swift."
+topics:
+  - primitives
+  - infinite
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
