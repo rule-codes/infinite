@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Infinite", targets: ["Infinite"]),
-
-        .library(name: "Infinite Foundation Integration", targets: ["Infinite Foundation Integration"]),
-        .library(name: "Infinite Test Support", targets: ["Infinite Test Support"]),
+        .library(name: "Infinite", targets: ["Infinite"])
     ],
     dependencies: [
         .package(
@@ -42,26 +39,10 @@ let package = Package(
             path: "Sources/Infinite"
         ),
 
-        .target(
-            name: "Infinite Foundation Integration",
-            dependencies: [
-                .target(name: "Infinite")
-            ],
-            path: "Sources/Infinite Foundation Integration"
-        ),
-        .target(
-            name: "Infinite Test Support",
-            dependencies: [
-                .target(name: "Infinite"),
-                .product(name: "Collection Test Support", package: "collection"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Infinite Tests",
             dependencies: [
-                .target(name: "Infinite"),
-                .target(name: "Infinite Test Support"),
+                .target(name: "Infinite")
             ],
             path: "Tests/Infinite Tests"
         ),
