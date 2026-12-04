@@ -43,3 +43,6 @@ extension Infinite.Scan.Iterator {
         return accumulator
     }
 }
+
+extension Infinite.Scan.Iterator: Swift::Sendable
+where Source.Iterator: Swift::Sendable, Result: Swift::Sendable {}

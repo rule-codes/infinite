@@ -27,3 +27,5 @@ extension Infinite.Map.Iterator {
         base.next().map(transform)
     }
 }
+
+extension Infinite.Map.Iterator: Swift::Sendable where Source.Iterator: Swift::Sendable {}

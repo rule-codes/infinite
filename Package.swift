@@ -16,6 +16,10 @@ let package = Package(
     ],
     dependencies: [
         .package(
+            url: "https://github.com/rule-codes/cardinal",
+            branch: "main"
+        ),
+        .package(
             url: "https://github.com/rule-codes/collection",
             branch: "main"
         ),
@@ -32,6 +36,7 @@ let package = Package(
         .target(
             name: "Infinite",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Collection", package: "collection"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Tagged", package: "tagged"),

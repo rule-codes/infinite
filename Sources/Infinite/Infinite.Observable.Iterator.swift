@@ -14,8 +14,6 @@ where Source.Tail == Source {
 
 extension __InfiniteObservableIterator {
 
-    public typealias Element = Source.Element
-
     @inlinable
     public mutating func next() -> Source.Element? {
         let element = current.head
@@ -31,3 +29,5 @@ extension Infinite.Observable where Tail == Self {
         __InfiniteObservableIterator(self)
     }
 }
+
+extension __InfiniteObservableIterator: Swift::Sendable where Source: Swift::Sendable {}

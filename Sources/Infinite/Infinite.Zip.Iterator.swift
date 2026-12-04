@@ -27,3 +27,6 @@ extension Infinite.Zip.Iterator {
         return (a, b)
     }
 }
+
+extension Infinite.Zip.Iterator: Swift::Sendable
+where First.Iterator: Swift::Sendable, Second.Iterator: Swift::Sendable {}

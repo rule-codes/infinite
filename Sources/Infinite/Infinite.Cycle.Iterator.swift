@@ -19,8 +19,6 @@ extension Infinite.Cycle {
 
 extension Infinite.Cycle.Iterator {
 
-    public typealias Element = Base.Element
-
     @inlinable
     public mutating func next() -> Base.Element? {
         let element = base[index]
@@ -31,3 +29,5 @@ extension Infinite.Cycle.Iterator {
         return element
     }
 }
+
+extension Infinite.Cycle.Iterator: Swift::Sendable where Base: Swift::Sendable, Base.Index: Swift::Sendable {}

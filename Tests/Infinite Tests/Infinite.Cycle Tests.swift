@@ -32,6 +32,8 @@ extension `Infinite.Cycle Tests`.`Infinite cycles repeat the elements of a nonem
 
         @Test
         func `Unchecked cycle construction preserves a nonempty collection`() {
+            // swift-linter:disable:next unchecked call site
+            // REASON: this test exercises the unchecked initializer itself.
             let cycle = Infinite.Cycle(__unchecked: (), [1, 2, 3])
             #expect(Array(cycle.prefix(6)) == [1, 2, 3, 1, 2, 3])
         }
