@@ -27,11 +27,4 @@ extension Infinite.Enumerable where Element: Copyable {
         }
         return result
     }
-
-    @available(*, deprecated, message: "rewrite: prefix(Cardinal(UInt($0)))")
-    @_disfavoredOverload
-    @inlinable
-    public func prefix(_ maxLength: Int) -> [Element] {
-        prefix(Cardinal(UInt(maxLength)))
-    }
 }
