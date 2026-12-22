@@ -85,6 +85,14 @@ extension `Infinite.Cycle Tests`.`Infinite cycles repeat the elements of a nonem
             let b = Infinite.Cycle([1, 2, 4])!
             #expect(a != b)
         }
+
+        @Test
+        func `equal cycles are one member of a set`() {
+            let a = Infinite.Cycle([1, 2, 3])!
+            let b = Infinite.Cycle([1, 2, 3])!
+            let c = Infinite.Cycle([1, 2, 4])!
+            #expect(Set([a, b, c]) == [a, c])
+        }
     }
 
     @Suite struct `Infinite cycle construction rejects an empty collection` {

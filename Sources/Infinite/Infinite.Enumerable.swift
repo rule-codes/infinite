@@ -16,7 +16,7 @@ extension Infinite.Enumerable where Element: Copyable {
     @inlinable
     public func prefix(_ maxLength: Cardinal) -> [Element] {
         guard let length = Int(exactly: maxLength) else {
-            preconditionFailure("Length is not representable as Int")
+            preconditionFailure()
         }
         var iter = makeIterator()
         var result: [Element] = []
