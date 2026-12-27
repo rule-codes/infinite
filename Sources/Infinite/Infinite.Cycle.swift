@@ -16,7 +16,7 @@ extension Infinite {
         }
 
         @inlinable
-        public init(__unchecked: Void, _ base: Base) {
+        init(nonempty base: Base) {
             self.base = base
         }
     }
@@ -44,7 +44,7 @@ extension Infinite.Cycle: Infinite.Observable where Base: Swift::RandomAccessCol
     @inlinable
     public var tail: Infinite.Cycle<Collection.Rotated<Base>> {
         let rotated = Collection.Rotated(base: base, startOffset: .one)
-        return Infinite.Cycle<Collection.Rotated<Base>>(__unchecked: (), rotated)
+        return Infinite.Cycle<Collection.Rotated<Base>>(nonempty: rotated)
     }
 }
 

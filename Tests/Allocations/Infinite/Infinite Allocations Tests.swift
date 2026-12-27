@@ -36,6 +36,33 @@
         }
 
         @Test
+        func `Cycle equality and hash`() {
+            let cycle = Self.cycle
+            Self.record("Infinite.Cycle.==(_:_:)", expected: 0) { Benchmark.consume(cycle == cycle) }
+            Self.record("Infinite.Cycle.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                cycle.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
+            }
+        }
+
+        @Test
+        func `Cycle head and tail`() {
+            let cycle = Self.cycle
+            Self.record("Infinite.Cycle.head", expected: 0) { Benchmark.consume(cycle.head) }
+            Self.record("Infinite.Cycle.tail", expected: 0) { Benchmark.consume(cycle.tail.head) }
+        }
+
+        @Test
+        func `Cycle makeIterator`() {
+            let cycle = Self.cycle
+            Self.record("Infinite.Cycle.makeIterator()", expected: 0) {
+                var iterator = cycle.makeIterator()
+                Benchmark.consume(iterator.next())
+            }
+        }
+
+        @Test
         func `Cycle iterator next`() {
             var iterator = Self.cycle.makeIterator()
             Self.record("Infinite.Cycle.Iterator.next()", expected: 0) { Benchmark.consume(iterator.next()) }

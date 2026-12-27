@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Infinite/Infinite.Cycle.Iterator.swift next index",
+    "digest": "c75acdf5dd3332a4-4686e2fefe618fb6",
+    "claim": "safe",
+    "reason": "index is a place of an element of base: init(base:) starts it at base.startIndex, and next() sets it back to base.startIndex whenever it reaches base.endIndex. base is a let with at least one element: only makeIterator() of Infinite.Cycle makes this iterator, and the initializers of Cycle keep out an empty base.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Infinite/Infinite.Cycle.Iterator.swift next index",
+    "digest": "dffc0f4a2a564f56-4686e2fefe618fb6",
+    "claim": "safe",
+    "reason": "index is a place of an element of base before this step, so the step reaches at most base.endIndex: init(base:) starts it at base.startIndex, and next() sets it back there whenever it reaches base.endIndex. base has at least one element, for the initializers of Infinite.Cycle keep out an empty one.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Infinite/Infinite.Cycle.swift head index",
+    "digest": "7e4f8274f4357e54-1db837943b2f1ac1",
+    "claim": "safe",
+    "reason": "base is a let with at least one element, so its start is the place of one: init(_:) returns nil for an empty base, and the internal init(nonempty:) is called by tail alone, with a rotation of a base that has at least one element.",
+    "writer": 9685
+  }
+]

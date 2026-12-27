@@ -15,11 +15,12 @@ extension Infinite.Enumerable where Element: Copyable {
 
     @inlinable
     public func prefix(_ maxLength: Cardinal) -> [Element] {
-        guard let length = Int(exactly: maxLength) else {
-            preconditionFailure()
-        }
         var iter = makeIterator()
         var result: [Element] = []
+        guard let length = Int(exactly: maxLength) else {
+            while let element = iter.next() { result.append(element) }
+            return result
+        }
         result.reserveCapacity(length)
         for _ in 0..<length {
             guard let element = iter.next() else { break }
