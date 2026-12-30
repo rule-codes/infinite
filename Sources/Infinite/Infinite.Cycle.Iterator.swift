@@ -31,3 +31,5 @@ extension Infinite.Cycle.Iterator {
 }
 
 extension Infinite.Cycle.Iterator: Swift::Sendable where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+
+extension Infinite.Cycle.Iterator: Swift.Equatable where Base: Swift.Equatable {}

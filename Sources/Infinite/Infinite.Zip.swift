@@ -55,3 +55,6 @@ where First: Infinite.Observable, Second: Infinite.Observable {
         Infinite.Zip<First.Tail, Second.Tail>(first.tail, second.tail)
     }
 }
+
+extension Infinite.Zip: Swift.Equatable where First: Swift.Equatable, Second: Swift.Equatable {}
+extension Infinite.Zip: Swift.Hashable where First: Swift.Hashable, Second: Swift.Hashable {}
