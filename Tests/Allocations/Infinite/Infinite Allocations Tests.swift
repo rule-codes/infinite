@@ -66,6 +66,9 @@
         func `Cycle iterator next`() {
             var iterator = Self.cycle.makeIterator()
             Self.record("Infinite.Cycle.Iterator.next()", expected: 0) { Benchmark.consume(iterator.next()) }
+            let first = Self.cycle.makeIterator()
+            let second = Self.cycle.makeIterator()
+            Self.record("Infinite.Cycle.Iterator.==(_:_:)", expected: 0) { Benchmark.consume(first == second) }
         }
 
         @Test

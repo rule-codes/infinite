@@ -7,12 +7,12 @@ extension Infinite.Cycle {
         let base: Base
 
         @usableFromInline
-        var index: Base.Index
+        var rest: Base.SubSequence
 
         @inlinable
         package init(base: Base) {
             self.base = base
-            self.index = base.startIndex
+            self.rest = base[...]
         }
     }
 }
@@ -21,15 +21,18 @@ extension Infinite.Cycle.Iterator {
 
     @inlinable
     public mutating func next() -> Base.Element? {
-        let element = base[index]
-        base.formIndex(after: &index)
-        if index == base.endIndex {
-            index = base.startIndex
-        }
+        let element = rest.popFirst()
+        if rest.isEmpty { rest = base[...] }
         return element
     }
 }
 
-extension Infinite.Cycle.Iterator: Swift::Sendable where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+extension Infinite.Cycle.Iterator: Swift::Sendable where Base: Swift::Sendable, Base.SubSequence: Swift::Sendable {}
 
-extension Infinite.Cycle.Iterator: Swift.Equatable where Base: Swift.Equatable {}
+extension Infinite.Cycle.Iterator: Swift.Equatable where Base: Swift.Equatable {
+
+    @inlinable
+    public static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool {
+        (lhs.base, lhs.rest.startIndex) == (rhs.base, rhs.rest.startIndex)
+    }
+}

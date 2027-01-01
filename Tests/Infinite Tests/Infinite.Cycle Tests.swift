@@ -73,6 +73,19 @@ extension `Infinite.Cycle Tests`.`Infinite cycles repeat the elements of a nonem
         }
 
         @Test
+        func `Iterators are equal at the same place of equal bases`() {
+            let cycle = Infinite.Cycle([1, 1])!
+            let start = cycle.makeIterator()
+            var iterator = cycle.makeIterator()
+            var same: [Bool] = []
+            for _ in 0..<5 {
+                same.append(iterator == start)
+                _ = iterator.next()
+            }
+            #expect(same == [true, false, true, false, true])
+        }
+
+        @Test
         func `equal bases are equal`() {
             let a = Infinite.Cycle([1, 2, 3])!
             let b = Infinite.Cycle([1, 2, 3])!
